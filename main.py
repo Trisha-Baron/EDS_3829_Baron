@@ -54,12 +54,12 @@ class KaggleBiomedicalPipeline:
         # Inject double entry duplicates
         self.df = pd.concat([self.df, self.df.iloc[:15]], ignore_index=True)
         self.df.to_csv(self.raw_path, index=False)
-        print(f"[✔] Kaggle structural dataset baseline successfully initialized at {self.raw_path}")
+        print(f"Kaggle structural dataset baseline successfully initialized at {self.raw_path}")
 
     def run_cleaning_pipeline(self):
         """Programmatically removes structural flaws, duplicate tuples, and filters by ID."""
         try:
-            print("[🚀] Starting automated database ingestion and parsing sequence...")
+            print("Starting automated database ingestion and parsing sequence...")
             self.df = pd.read_csv(self.raw_path)
             
             # 1. Deduplication
@@ -76,19 +76,19 @@ class KaggleBiomedicalPipeline:
             print(f" -> Cleared {valid_len - len(self.df)} missing/NaN records.")
             
             # 4. Enforce mandatory unique dataset slice constraint [Section III Policy]
-            print(f" -> Isolating workspace entirely to assigned device filter target: '{self.target_device}'")
+            print(f"Isolating workspace entirely to assigned device filter target: '{self.target_device}'")
             self.filtered_df = self.df[self.df["Device_ID"] == self.target_device].copy()
             
             self.filtered_df.to_csv(self.clean_path, index=False)
-            print(f"[✔] Cleaning sequence run complete. Output saved to: {self.clean_path}")
+            print(f"Cleaning sequence run complete. Output saved to: {self.clean_path}")
             
         except Exception as e:
-            print(f"[❌] Data processing pipeline failed unexpectedly: {str(e)}")
+            print(f"Data processing pipeline failed unexpectedly: {str(e)}")
             sys.exit(1)
 
     def process_numpy_statistics(self):
         """Computes statistical metrics using high-performance NumPy arrays."""
-        print("[📊] Executing multi-variable analytics over biometric signals...")
+        print("Executing multi-variable analytics over biometric signals...")
         
         nominal_data = self.filtered_df[self.filtered_df["Anomaly_Label"] == 0]["Recovery_Rate_BPM"].to_numpy()
         anomalous_data = self.filtered_df[self.filtered_df["Anomaly_Label"] == 1]["Recovery_Rate_BPM"].to_numpy()
@@ -107,7 +107,7 @@ class KaggleBiomedicalPipeline:
 
     def deploy_visualization_graphics(self):
         """Generates 3 required Static Figures and 2 Animated Output components."""
-        print("[🎨] Rendering publication-ready aerospace system visualization panels...")
+        print("Rendering publication-ready aerospace system visualization panels...")
         
         # Graphic 1: Distribution Analysis (Histogram)
         plt.figure(figsize=(6, 4))
@@ -158,7 +158,7 @@ class KaggleBiomedicalPipeline:
         anim2 = px.histogram(sorted_df, x="Recovery_Rate_BPM", animation_frame="Anomaly_Label",
                              range_x=[5, 55], range_y=[0, 100], title="State Variance Shift Lifecycle Walk")
         anim2.write_html("outputs/animated_distribution_walk.html")
-        print("[✔] Workspace processing complete. System outputs successfully verified.")
+        print("Workspace processing complete. System outputs successfully verified.")
 
 if __name__ == "__main__":
     pipeline = KaggleBiomedicalPipeline()
